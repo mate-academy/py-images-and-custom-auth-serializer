@@ -47,7 +47,7 @@ def title_image_path(
         filename
     ).suffix
     return pathlib.Path(
-        "movies/" + filename
+        "uploads/movies/" + filename
     )
 
 
