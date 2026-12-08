@@ -1,8 +1,15 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 from django.utils.translation import gettext as _
+from django.contrib.auth.forms import UserCreationForm
 
 from .models import User
+
+
+class UserAddForm(UserCreationForm):
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ("email",)
 
 
 @admin.register(User)
@@ -37,6 +44,7 @@ class UserAdmin(DjangoUserAdmin):
         ),
     )
 
+    add_form = UserAddForm
     list_display = ("email", "first_name", "last_name", "is_staff")
     search_fields = ("email", "first_name", "last_name")
     ordering = ("email",)
