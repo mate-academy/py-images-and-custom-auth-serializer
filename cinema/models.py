@@ -43,7 +43,7 @@ def movie_image_path(instance: "Movie", filename: str) -> pathlib.Path:
     ext = pathlib.Path(filename).suffix
     uuid = uuid4()
     filename = f"{slugify(instance.title)}-{uuid}{ext}"
-    return pathlib.Path("upload/movies/") / filename
+    return pathlib.Path("uploads/movies") / filename
 
 
 class Movie(models.Model):
