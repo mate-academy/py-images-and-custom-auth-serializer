@@ -36,10 +36,8 @@ from cinema.serializers import (
     MovieSerializer,
     MovieImageSerializer,
     MovieSessionSerializer,
-    MovieSessionImageSerializer,
     MovieSessionListSerializer,
     MovieDetailSerializer,
-    MovieSessionDetailSerializer,
     MovieListSerializer,
     OrderSerializer,
     OrderListSerializer,
@@ -176,9 +174,6 @@ class MovieSessionViewSet(viewsets.ModelViewSet):
     def get_serializer_class(self):
         if self.action == "list":
             return MovieSessionListSerializer
-
-        if self.action == "retrieve":
-            return MovieSessionDetailSerializer
 
         return MovieSessionSerializer
 
