@@ -14,6 +14,7 @@ def create_custom_path(instance, filename):
         f"{slugify(instance.title)}-{uuid.uuid4()}{extension}"
     )
 
+
 class CinemaHall(models.Model):
     name = models.CharField(max_length=255)
     rows = models.IntegerField()
@@ -59,7 +60,6 @@ class Movie(models.Model):
 
     def __str__(self):
         return self.title
-
 
 
 class MovieSession(models.Model):
