@@ -52,8 +52,7 @@ class Movie(models.Model):
     description = models.TextField()
     duration = models.IntegerField()
     image = models.ImageField(
-        upload_to=create_custom_path, null=True, blank=True
-    )
+        upload_to=create_custom_path, null=True, blank=True)
     genres = models.ManyToManyField(Genre)
     actors = models.ManyToManyField(Actor)
 
