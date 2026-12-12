@@ -1,6 +1,10 @@
+from pathlib import Path
+from uuid import uuid4
+
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.conf import settings
+from django.utils.text import slugify
 
 
 class CinemaHall(models.Model):
@@ -35,12 +39,22 @@ class Actor(models.Model):
         return f"{self.first_name} {self.last_name}"
 
 
+def movie_image_path_maker(instance, filename):
+    title_slug = slugify(instance.title)
+    extension = Path(filename).suffix
+    unique_id = uuid4()
+    return f"uploads/{title_slug}-{unique_id}{extension}"
+
+
 class Movie(models.Model):
     title = models.CharField(max_length=255)
     description = models.TextField()
     duration = models.IntegerField()
     genres = models.ManyToManyField(Genre)
     actors = models.ManyToManyField(Actor)
+    image = models.ImageField(
+        upload_to=movie_image_path_maker, null=True, blank=True
+    )
 
     class Meta:
         ordering = ["title"]
@@ -118,7 +132,10 @@ class Ticket(models.Model):
     ):
         self.full_clean()
         return super(Ticket, self).save(
-            force_insert, force_update, using, update_fields
+            force_insert=force_insert,
+            force_update=force_update,
+            using=using,
+            update_fields=update_fields
         )
 
     def __str__(self):
