@@ -1,6 +1,18 @@
+import os
+import uuid
+
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.conf import settings
+from django.utils.text import slugify
+
+
+def create_custom_path(instance, filename):
+    _, extension = os.path.splitext(filename)
+    return os.path.join(
+        "uploads/movies/",
+        f"{slugify(instance.title)}-{uuid.uuid4()}{extension}"
+    )
 
 
 class CinemaHall(models.Model):
@@ -39,6 +51,8 @@ class Movie(models.Model):
     title = models.CharField(max_length=255)
     description = models.TextField()
     duration = models.IntegerField()
+    image = models.ImageField(
+        upload_to=create_custom_path, null=True, blank=True)
     genres = models.ManyToManyField(Genre)
     actors = models.ManyToManyField(Actor)
 
