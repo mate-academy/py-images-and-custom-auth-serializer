@@ -1,12 +1,12 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework import routers
 
 from cinema.views import (
-    GenreViewSet,
     ActorViewSet,
     CinemaHallViewSet,
-    MovieViewSet,
+    GenreViewSet,
     MovieSessionViewSet,
+    MovieViewSet,
     OrderViewSet,
 )
 
@@ -18,6 +18,6 @@ router.register("movies", MovieViewSet)
 router.register("movie_sessions", MovieSessionViewSet)
 router.register("orders", OrderViewSet)
 
-urlpatterns = [path("", include(router.urls))]
-
 app_name = "cinema"
+
+urlpatterns = [path("", include(router.urls))]
