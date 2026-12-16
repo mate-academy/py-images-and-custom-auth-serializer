@@ -1,12 +1,13 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework import routers
 
 from cinema.views import (
-    GenreViewSet,
     ActorViewSet,
     CinemaHallViewSet,
-    MovieViewSet,
+    GenreViewSet,
     MovieSessionViewSet,
+    MovieUploadImageView,
+    MovieViewSet,
     OrderViewSet,
 )
 
@@ -18,6 +19,13 @@ router.register("movies", MovieViewSet)
 router.register("movie_sessions", MovieSessionViewSet)
 router.register("orders", OrderViewSet)
 
-urlpatterns = [path("", include(router.urls))]
-
 app_name = "cinema"
+
+urlpatterns = [
+    path("", include(router.urls)),
+    path(
+        "movies/<int:pk>/upload-image/",
+        MovieUploadImageView.as_view(),
+        name="movie-upload-image",
+    ),
+]
