@@ -6,6 +6,7 @@ from cinema.views import (
     CinemaHallViewSet,
     GenreViewSet,
     MovieSessionViewSet,
+    MovieUploadImageView,  # або ваш ViewSet / view
     MovieViewSet,
     OrderViewSet,
 )
@@ -20,4 +21,11 @@ router.register("orders", OrderViewSet)
 
 app_name = "cinema"
 
-urlpatterns = [path("", include(router.urls))]
+urlpatterns = [
+    path("", include(router.urls)),
+    path(
+        "upload-image/",
+        MovieUploadImageView.as_view(),
+        name="movie-upload-image",
+    ),
+]
