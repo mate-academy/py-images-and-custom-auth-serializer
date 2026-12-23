@@ -2,7 +2,7 @@ asgiref==3.12.1
 Django==4.1
 django-debug-toolbar==4.3.0
 djangorestframework==3.15.1
-flake8==7.5.0
+flake8==7.4.1
 flake8-quotes==3.4.0
 flake8-variables-names==0.0.6
 mccabe==0.7.0
