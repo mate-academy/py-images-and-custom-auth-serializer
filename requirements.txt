@@ -9,7 +9,7 @@ mccabe==0.7.0
 pep8-naming==0.15.1
 pillow==12.3.0
 pycodestyle==2.15.0
-pyflakes==4.1.0
+pyflakes==4.0.3
 setuptools==84.2.1
 sqlparse==0.6.1
 tzdata==2026.6
